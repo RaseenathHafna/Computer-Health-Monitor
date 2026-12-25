@@ -1,0 +1,8 @@
+{
+  "min_free_percent": 15,
+  "max_folder_mb": 100,
+  "max_file_mb": 10,
+  "folders": ["."],
+  "backup_folder": "",
+  "max_backup_age_days": 7
+}
