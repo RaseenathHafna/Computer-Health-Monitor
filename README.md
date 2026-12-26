@@ -72,13 +72,13 @@ Technologies Used
 
 Project Structure
 
-Week_2/
- checks.py
- config.py
- main.py
- config.json
- history.json
- README.md
+Week_2:
+checks.py
+config.py 
+main.py
+config.json
+history.json
+README.md
 
 Concepts Covered
 
