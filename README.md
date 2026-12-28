@@ -119,3 +119,70 @@ Language: Python
 ---
 
 Completed as part of my Python Programming Internship at SkillMe.
+
+SkillMe Internship – Week 3
+
+Task 3: Website Uptime Checks with Requests
+
+Project Overview
+
+A Python-based website monitoring tool that checks website availability, measures response time, identifies HTTP errors, and records monitoring results for analysis. It extends the existing system health checks by integrating website monitoring using the Requests library.
+
+Features
+
+- Website Check: Monitors website availability using HTTP GET requests.
+- Response Time Tracking: Measures how quickly each website responds.
+- Status Monitoring: Identifies successful responses, slow responses, and failed requests.
+- Error Handling: Handles timeouts, connection failures, and request exceptions.
+- CSV Logging: Saves website monitoring results in "uptime.csv".
+- Uptime Report: Displays uptime percentage and average response time for each website.
+
+Technologies Used
+
+- Python
+- Requests Library
+- CSV Module
+- JSON
+- Datetime
+- Time Module
+
+Concepts Covered
+
+- HTTP Requests and GET Methods
+- HTTP Status Codes
+- Classes and Object-Oriented Programming
+- Exception Handling
+- Response Time Measurement
+- CSV File Handling
+- Website Availability Monitoring
+
+How to Run
+
+1. Install Python.
+
+2. Install the required Requests library:
+   
+   "pip install requests"
+
+3. Open the project folder in VS Code.
+
+4. Configure the websites list in "config.json".
+
+5. Run the program:
+   
+   "python main.py"
+
+6. View website monitoring results in the terminal.
+
+7. Use the report option to view uptime percentages and average response times.
+
+Internship Details
+
+Platform: SkillMe Internship
+Week: 3
+Task: Task 3 – Website Uptime Checks with Requests
+Language: Python
+
+---
+
+Completed as part of my Python Programming Internship at SkillMe.
