@@ -58,5 +58,105 @@
         "detail": "monitor.py is 0.01 MB (limit 10 MB)"
       }
     ]
+  },
+  {
+    "time": "2026-12-28T19:36:00",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "44.3% free (minimum 15%)"
+      },
+      {
+        "name": "Folder size (Internship 2)",
+        "status": "OK",
+        "detail": "0.02 MB of 100 MB"
+      },
+      {
+        "name": "Large file (Internship 2)",
+        "status": "OK",
+        "detail": "monitor.py is 0.01 MB (limit 10 MB)"
+      },
+      {
+        "name": "https://www.google.com",
+        "status": "OK",
+        "detail": "HTTP 200 in 1038 ms"
+      },
+      {
+        "name": "https://github.com",
+        "status": "OK",
+        "detail": "HTTP 200 in 742 ms"
+      },
+      {
+        "name": "https://www.python.org",
+        "status": "OK",
+        "detail": "HTTP 200 in 578 ms"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "HTTP 200 in 675 ms"
+      },
+      {
+        "name": "https://github.com/no-such-page-xyz-98765",
+        "status": "FAIL",
+        "detail": "HTTP 404 Not Found"
+      },
+      {
+        "name": "https://no-such-site-xyz-98765.invalid",
+        "status": "FAIL",
+        "detail": "Could not connect (check the URL or your internet)"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-28T19:43:53",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "44.2% free (minimum 15%)"
+      },
+      {
+        "name": "Folder size (Internship 2)",
+        "status": "OK",
+        "detail": "0.02 MB of 100 MB"
+      },
+      {
+        "name": "Large file (Internship 2)",
+        "status": "OK",
+        "detail": "monitor.py is 0.01 MB (limit 10 MB)"
+      },
+      {
+        "name": "https://www.google.com",
+        "status": "OK",
+        "detail": "HTTP 200 in 1082 ms"
+      },
+      {
+        "name": "https://github.com",
+        "status": "OK",
+        "detail": "HTTP 200 in 1033 ms"
+      },
+      {
+        "name": "https://www.python.org",
+        "status": "OK",
+        "detail": "HTTP 200 in 1112 ms"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "HTTP 200 in 395 ms"
+      },
+      {
+        "name": "https://github.com/no-such-page-xyz-98765",
+        "status": "FAIL",
+        "detail": "HTTP 404 Not Found"
+      },
+      {
+        "name": "https://no-such-site-xyz-98765.invalid",
+        "status": "FAIL",
+        "detail": "Could not connect (check the URL or your internet)"
+      }
+    ]
   }
 ]

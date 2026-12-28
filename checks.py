@@ -4,6 +4,10 @@ import os
 import shutil
 import time
 
+import requests
+
+from uptime import log_uptime
+
 MB = 1024 * 1024
 WARN_AT = 0.8  # warn once 80% of a size limit is used
 
@@ -133,3 +137,50 @@ class FileAgeCheck(FolderCheck):
             status,
             f"{recent} file(s) newer than {self.limit} days"
         )
+
+
+class WebsiteCheck(Check):
+    """Check that a website responds, and how fast."""
+
+    def __init__(self, url, timeout, slow_ms, expected_word=""):
+        super().__init__(url)
+        self.url = url
+        self.timeout = timeout
+        self.slow_ms = slow_ms
+        self.expected_word = expected_word
+
+    def run(self):
+        code, response_ms = "", ""
+
+        try:
+            response = requests.get(self.url, timeout=self.timeout)
+            code = response.status_code
+            response_ms = round(response.elapsed.total_seconds() * 1000)
+            status, detail = self.grade_response(response, response_ms)
+        except requests.exceptions.Timeout:
+            status = "FAIL"
+            detail = f"Timed out after {self.timeout} seconds"
+        except requests.exceptions.ConnectionError:
+            status = "FAIL"
+            detail = "Could not connect (check the URL or your internet)"
+        except requests.exceptions.RequestException as error:
+            status = "FAIL"
+            detail = f"Request failed: {type(error).__name__}"
+
+        log_uptime(self.url, code, response_ms, status)
+        return self.result(status, detail)
+
+    def grade_response(self, response, response_ms):
+        code = response.status_code
+
+        if not 200 <= code < 300:
+            return "FAIL", f"HTTP {code} {response.reason}"
+
+        word = self.expected_word.lower()
+        if word and word not in response.text.lower():
+            return "FAIL", f"Word '{self.expected_word}' not found on page"
+
+        if response_ms > self.slow_ms:
+            return "WARN", f"Slow: HTTP {code} in {response_ms} ms"
+
+        return "OK", f"HTTP {code} in {response_ms} ms"

@@ -1,4 +1,4 @@
-"""Run all health checks, or show failure counts with --summary."""
+"""Run all health checks. Options: --summary, --report."""
 
 import json
 import os
@@ -6,8 +6,10 @@ import sys
 from collections import Counter
 from datetime import datetime
 
-from checks import DiskSpaceCheck, FileAgeCheck, FolderSizeCheck, LargeFileCheck
+from checks import (DiskSpaceCheck, FileAgeCheck, FolderSizeCheck,
+                    LargeFileCheck, WebsiteCheck)
 from config import BASE_DIR, load_config
+from uptime import print_report
 
 HISTORY_FILE = os.path.join(BASE_DIR, "history.json")
 MAX_RUNS = 50
@@ -41,6 +43,16 @@ def build_checks(cfg):
                 "Backup age",
                 cfg["backup_folder"],
                 cfg["max_backup_age_days"]
+            )
+        )
+
+    for site in cfg.get("sites", []):
+        checks.append(
+            WebsiteCheck(
+                site["url"],
+                cfg.get("timeout_seconds", 5),
+                cfg.get("slow_ms", 1500),
+                site.get("expected_word", "")
             )
         )
 
@@ -91,12 +103,15 @@ def main():
         print_summary()
         return
 
-    results = [
-        check.run()
-        for check in build_checks(load_config())
-    ]
+    if "--report" in sys.argv:
+        print_report()
+        return
 
-    for r in results:
+    results = []
+
+    for check in build_checks(load_config()):
+        r = check.run()
+        results.append(r)
         print(
             f"{COLOURS[r['status']]}"
             f"{r['status']:<5}"
