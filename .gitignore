@@ -1,0 +1,25 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Pytest cache
+.pytest_cache/
+
+# IDE settings
+.vscode/
+
+# Generated log and report files
+*.log
+health_history.json
+history.json
+uptime.csv
+status.html
+
+# Operating system files
+.DS_Store
+Thumbs.db

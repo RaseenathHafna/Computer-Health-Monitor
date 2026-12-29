@@ -140,9 +140,7 @@ class FileAgeCheck(FolderCheck):
 
 
 class WebsiteCheck(Check):
-    """Check that a website responds, and how fast."""
-
-    def __init__(self, url, timeout, slow_ms, expected_word=""):
+    def __init__(self, url, timeout=5, slow_ms=1500, expected_word=None):
         super().__init__(url)
         self.url = url
         self.timeout = timeout
@@ -150,37 +148,27 @@ class WebsiteCheck(Check):
         self.expected_word = expected_word
 
     def run(self):
-        code, response_ms = "", ""
+        code, ms = "", ""
+        status = "FAIL"
 
         try:
             response = requests.get(self.url, timeout=self.timeout)
             code = response.status_code
-            response_ms = round(response.elapsed.total_seconds() * 1000)
-            status, detail = self.grade_response(response, response_ms)
+            ms = round(response.elapsed.total_seconds() * 1000)
+
+            if not 200 <= code < 300:
+                detail = f"Bad status code {code}"
+            elif self.expected_word and self.expected_word not in response.text:
+                detail = f"Word '{self.expected_word}' not found"
+            else:
+                status = "WARN" if ms > self.slow_ms else "OK"
+                detail = f"{code} in {ms} ms"
         except requests.exceptions.Timeout:
-            status = "FAIL"
-            detail = f"Timed out after {self.timeout} seconds"
+            detail = f"No reply within {self.timeout}s"
         except requests.exceptions.ConnectionError:
-            status = "FAIL"
-            detail = "Could not connect (check the URL or your internet)"
+            detail = "Could not connect"
         except requests.exceptions.RequestException as error:
-            status = "FAIL"
             detail = f"Request failed: {type(error).__name__}"
 
-        log_uptime(self.url, code, response_ms, status)
+        log_uptime(self.url, code, ms, status)
         return self.result(status, detail)
-
-    def grade_response(self, response, response_ms):
-        code = response.status_code
-
-        if not 200 <= code < 300:
-            return "FAIL", f"HTTP {code} {response.reason}"
-
-        word = self.expected_word.lower()
-        if word and word not in response.text.lower():
-            return "FAIL", f"Word '{self.expected_word}' not found on page"
-
-        if response_ms > self.slow_ms:
-            return "WARN", f"Slow: HTTP {code} in {response_ms} ms"
-
-        return "OK", f"HTTP {code} in {response_ms} ms"

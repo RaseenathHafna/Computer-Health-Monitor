@@ -158,5 +158,630 @@
         "detail": "Could not connect (check the URL or your internet)"
       }
     ]
+  },
+  {
+    "time": "2026-12-29T18:25:58",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "47.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "monitor.py is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 1447 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T18:27:01",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "47.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "monitor.py is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "WARN",
+        "detail": "200 in 2948 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T18:31:39",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "47.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "monitor.py is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 1039 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T18:32:40",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "47.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "monitor.py is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 1391 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T18:33:33",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "47.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "monitor.py is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 1017 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T18:33:43",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "47.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 346 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T18:33:54",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "47.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 693 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:15:00",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "45.8% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.03 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "WARN",
+        "detail": "200 in 1672 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:15:11",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "45.9% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 531 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:15:23",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "45.9% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "WARN",
+        "detail": "200 in 1920 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:22:01",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.3% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "WARN",
+        "detail": "200 in 2143 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:22:13",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.3% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 1372 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:22:24",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.3% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 457 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:34:46",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 969 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:34:53",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 942 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:34:59",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 573 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:36:18",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "WARN",
+        "detail": "200 in 1672 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:36:24",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 786 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:36:30",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 480 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:38:19",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 821 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:38:25",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.04 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.01 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 670 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T21:38:31",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "46.0% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.05 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.02 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "WARN",
+        "detail": "200 in 1592 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T22:41:52",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "45.9% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.05 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.02 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 1366 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T22:41:59",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "45.9% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.05 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.02 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 1206 ms"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-29T22:42:04",
+    "results": [
+      {
+        "name": "Disk space",
+        "status": "OK",
+        "detail": "45.9% free (minimum 10%)"
+      },
+      {
+        "name": "Folder size (.)",
+        "status": "OK",
+        "detail": "0.05 MB of 500 MB"
+      },
+      {
+        "name": "Large file (.)",
+        "status": "OK",
+        "detail": "history.json is 0.02 MB (limit 100 MB)"
+      },
+      {
+        "name": "https://example.com",
+        "status": "OK",
+        "detail": "200 in 774 ms"
+      }
+    ]
   }
 ]

@@ -1,188 +1,106 @@
-SkillMe Internship - Week 1
+# PySentinel
 
-Task 1 : System Health Snapshot(Computer Health Monitor)
+A Python-based computer health monitoring tool that monitors disk space, folders, files, and website availability.
 
-A Python-based system monitoring tool that generates a quick computer health report.
+## Features
 
-Features
+### Week 1
+- Disk space monitoring
+- Folder size calculation
+- Largest file identification
 
-- Displays total, used, and free disk space.
-- Calculate folder size.
-- Counts the number of files.
-- Identifies the top 5 largest files.
-- Saves a summary in "health_log.txt".
+### Week 2
+- Class-based monitoring system
+- JSON configuration
+- Coloured console output
+- Run history tracking
 
-Technologies Used
+### Week 3
+- Website availability checks
+- Website response time monitoring
+- Uptime tracking using CSV
+- Uptime report generation
 
-- Python
-- OS Module
-- Shutil Module
-- Heapq Module
-- Datetime Module
+### Week 4
+- Continuous monitoring with watch mode
+- Automatic alerts for repeated failures
+- Recovery notifications
+- HTML status page
+- Automated testing using pytest
 
-How to Run
-
-1. Install Python.
-2. Open the project folder in VS Code.
-3. Run the following command:
-
-python monitor.py
-
-4. Enter the folder path or press Enter to scan the current folder.
-
-Internship Details
-
-Platform: SkillMe Internship
-Week: 1
-Task: Task 1 – System Health Snapshot
-Language: Python
-
----
-
-Completed as part of my Python Programming Internship at SkillMe.
-
-
-SkillMe Internship – Week 2
-
-Task 2 : Configurable Checks with Classes
-
-Project Overview
-
-This project focuses on building a configurable computer monitoring tool using Python classes. It extends the Week 1 Computer Health Monitor by introducing a class-based structure and JSON configuration to make system checks more flexible and organised.
-
-Features
-
-- Disk Space Check: Monitors total, used, and free disk space.
-- Folder Size Check: Calculates the size of selected directories.
-- Large File Check: Identifies the five largest files in a folder.
-- Configurable Settings: Uses "config.json" to manage thresholds and folders.
-- Status Monitoring: Displays colour-coded OK, WARN, and FAIL results in the terminal.
-- History Tracking: Saves results from multiple runs in "history.json", keeping only the latest 50 runs.
-- Failure Summary: Provides a summary of how many times each check has failed.
-
-Technologies Used
+## Technologies Used
 
 - Python
+- Requests
+- Pytest
+- OS
+- Shutil
 - JSON
-- OS Module
-- Shutil Module
-- Heapq Module
-- Datetime Module
-- ANSI Colour Codes
-
-Project Structure
-
-Week_2:
-
--checks.py
-
--config.py 
-
--main.py
-
--config.json
-
--history.json
-
--README.md
-
-Concepts Covered
-
-- Object-Oriented Programming (OOP)
-- Classes and Inheritance
-- Functions and Methods
-- JSON File Handling
-- Exception Handling
-- Directory Traversal
-- File Operations
-- Data Processing
-
-How to Run
-
-1. Clone or download the repository.
-2. Open the project folder in VS Code.
-3. Configure the required thresholds and folders in "config.json".
-4. Run the program:
-
-python main.py
-
-5. View the monitoring results in the terminal.
-6. Use the summary option to view previous check failure counts.
-
-Internship Details
-
-Platform: SkillMe Internship
-Week: 2
-Task: Task 2 – Configurable Checks with Classes
-Language: Python
-
----
-
-Completed as part of my Python Programming Internship at SkillMe.
-
-SkillMe Internship – Week 3
-
-Task 3: Website Uptime Checks with Requests
-
-Project Overview
-
-A Python-based website monitoring tool that checks website availability, measures response time, identifies HTTP errors, and records monitoring results for analysis. It extends the existing system health checks by integrating website monitoring using the Requests library.
-
-Features
-
-- Website Check: Monitors website availability using HTTP GET requests.
-- Response Time Tracking: Measures how quickly each website responds.
-- Status Monitoring: Identifies successful responses, slow responses, and failed requests.
-- Error Handling: Handles timeouts, connection failures, and request exceptions.
-- CSV Logging: Saves website monitoring results in "uptime.csv".
-- Uptime Report: Displays uptime percentage and average response time for each website.
-
-Technologies Used
-
-- Python
-- Requests Library
-- CSV Module
-- JSON
+- CSV
 - Datetime
-- Time Module
+- Argparse
+- Webbrowser
 
-Concepts Covered
+## Installation
 
-- HTTP Requests and GET Methods
-- HTTP Status Codes
-- Classes and Object-Oriented Programming
-- Exception Handling
-- Response Time Measurement
-- CSV File Handling
-- Website Availability Monitoring
+Install the required dependencies:
 
-How to Run
+    pip install -r requirements.txt
 
-1. Install Python.
+## How to Run
 
-2. Install the required Requests library:
-   
-   "pip install requests"
+Run all monitoring checks:
 
-3. Open the project folder in VS Code.
+    python main.py
 
-4. Configure the websites list in "config.json".
+Start continuous monitoring:
 
-5. Run the program:
-   
-   "python main.py"
+    python main.py watch --every 60
 
-6. View website monitoring results in the terminal.
+View failure summary:
 
-7. Use the report option to view uptime percentages and average response times.
+    python main.py --summary
 
-Internship Details
+View website uptime report:
 
-Platform: SkillMe Internship
-Week: 3
-Task: Task 3 – Website Uptime Checks with Requests
-Language: Python
+    python main.py --report
 
----
+## Configuration
 
-Completed as part of my Python Programming Internship at SkillMe.
+Monitoring settings are managed through `config.json`.
+
+Configuration options include:
+
+- `min_free_percent` – Minimum allowed free disk space.
+- `max_folder_mb` – Folder size limit.
+- `max_file_mb` – Maximum file size limit.
+- `folders` – Directories to monitor.
+- `backup_folder` – Backup directory.
+- `max_backup_age_days` – Maximum backup age.
+- `timeout_seconds` – Website request timeout.
+- `slow_ms` – Response time warning limit.
+- `sites` – Websites to monitor.
+
+## Alert System
+
+PySentinel generates an alert after two consecutive failures and displays a recovery notification when the check returns to normal.
+
+Alert messages are stored in `alerts.log`.
+
+## Testing
+
+Run the automated test suite using:
+
+    python -m pytest -v
+
+The tests use mocked website requests and do not require real internet requests.
+
+## Screenshots
+
+### Terminal Output
+
+![Terminal Output](screenshots/terminal.png)
+
+### HTML Status Page
+
+![Status Page](screenshots/status.png)

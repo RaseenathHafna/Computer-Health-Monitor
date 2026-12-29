@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PySentinel Status</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 2rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+td { overflow-wrap: anywhere; }
+.badge { color: white; padding: 3px 10px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>PySentinel - System Status</h1>
+<p>4 checks, 0 failing</p>
+<table>
+<tr><th>Check</th><th>Status</th><th>Detail</th><th>Last checked</th></tr>
+<tr><td>Disk space</td><td><span class="badge" style="background:#1e8e3e">OK</span></td><td>45.9% free (minimum 10%)</td><td>29-12-2026 22:42:04</td></tr>
+<tr><td>Folder size (.)</td><td><span class="badge" style="background:#1e8e3e">OK</span></td><td>0.05 MB of 500 MB</td><td>29-12-2026 22:42:04</td></tr>
+<tr><td>Large file (.)</td><td><span class="badge" style="background:#1e8e3e">OK</span></td><td>history.json is 0.02 MB (limit 100 MB)</td><td>29-12-2026 22:42:04</td></tr>
+<tr><td>https://example.com</td><td><span class="badge" style="background:#1e8e3e">OK</span></td><td>200 in 774 ms</td><td>29-12-2026 22:42:04</td></tr>
+</table>
+</body>
+</html>

@@ -1,14 +1,19 @@
-"""Run all health checks. Options: --summary, --report."""
+"""PySentinel: run checks once, watch them, or show reports."""
 
+import argparse
 import json
 import os
-import sys
+import time
+import webbrowser
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
+from alerts import AlertTracker
 from checks import (DiskSpaceCheck, FileAgeCheck, FolderSizeCheck,
                     LargeFileCheck, WebsiteCheck)
 from config import BASE_DIR, load_config
+from status_page import STATUS_FILE, write_status
 from uptime import print_report
 
 HISTORY_FILE = os.path.join(BASE_DIR, "history.json")
@@ -52,7 +57,7 @@ def build_checks(cfg):
                 site["url"],
                 cfg.get("timeout_seconds", 5),
                 cfg.get("slow_ms", 1500),
-                site.get("expected_word", "")
+                site.get("expected_word")
             )
         )
 
@@ -96,22 +101,11 @@ def print_summary():
         print(f"  {name}: {count}")
 
 
-def main():
-    os.system("")
+def run_round(cfg, refresh=60):
+    """Run every check once, then print and save the results."""
+    results = [check.run() for check in build_checks(cfg)]
 
-    if "--summary" in sys.argv:
-        print_summary()
-        return
-
-    if "--report" in sys.argv:
-        print_report()
-        return
-
-    results = []
-
-    for check in build_checks(load_config()):
-        r = check.run()
-        results.append(r)
+    for r in results:
         print(
             f"{COLOURS[r['status']]}"
             f"{r['status']:<5}"
@@ -119,6 +113,70 @@ def main():
         )
 
     save_run(results)
+    write_status(results, refresh)
+    return results
+
+
+def watch(every):
+    tracker = AlertTracker()
+    cfg = load_config()
+    number = 0
+    print(f"Watching every {every}s. Press Ctrl+C to stop.")
+
+    try:
+        while True:
+            number += 1
+
+            # Reload so that config edits apply without a restart
+            try:
+                cfg = load_config()
+            except SystemExit as error:
+                print(f"{error}. Using the previous settings.")
+
+            now = datetime.now().strftime("%H:%M:%S")
+            print(f"\n--- Round {number} at {now} ---")
+
+            for result in run_round(cfg, every):
+                message = tracker.update(result)
+                if message:
+                    colour = "FAIL" if message.startswith("ALERT") else "OK"
+                    print(f"{COLOURS[colour]}{message}{RESET}")
+
+            if number == 1:
+                webbrowser.open(Path(STATUS_FILE).as_uri())
+
+            time.sleep(every)
+    except KeyboardInterrupt:
+        print(f"\nStopped after {number} round(s). Goodbye!")
+
+
+def positive_int(text):
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return value
+
+
+def main():
+    parser = argparse.ArgumentParser(description="PySentinel monitor")
+    parser.add_argument("command", nargs="?", choices=["watch"])
+    parser.add_argument("--every", type=positive_int, default=60,
+                        help="seconds between rounds")
+    parser.add_argument("--summary", action="store_true",
+                        help="show failure counts")
+    parser.add_argument("--report", action="store_true",
+                        help="show website uptime")
+    args = parser.parse_args()
+    os.system("")  # turns on colours in the Windows terminal
+
+    if args.summary:
+        print_summary()
+    elif args.report:
+        print_report()
+    elif args.command == "watch":
+        watch(args.every)
+    else:
+        run_round(load_config())
 
 
 if __name__ == "__main__":
